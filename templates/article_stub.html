@@ -15,6 +15,10 @@
                 
 
                 {{ article.content }}
+                {% if article.photo_gallery %}
+                    {% set galleries = article.photo_gallery %}
+                    {% include "inline_gallery.html" %}
+                {% endif %}
                 <div class="clear"></div>
 
                 <div class="info">

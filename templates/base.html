@@ -42,6 +42,10 @@
     <meta name="description" content="{{ SITEDESCRIPTION }}" />
     <meta name="author" content="{{ AUTHOR }}" />
     {% endblock head %}
+    {% if ( page and page.photo_gallery ) or ( article and article.photo_gallery ) %}
+    <link rel="stylesheet" href="{{ SITEURL }}/theme/css/lightbox3.css">
+    <script src="{{ SITEURL }}/theme/js/lightbox3.min.js"></script>
+    {% endif %}
 </head>
 <body>
     {% if DISPLAY_HEADER or DISPLAY_HEADER is not defined %}

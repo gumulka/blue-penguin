@@ -1,0 +1,25 @@
+
+{% if galleries %}
+    {% set counter = 0 %}
+    {% for title, gallery in galleries %}
+        {% set counter = counter + 1 %}
+        {% if title %}
+                <h3>{{ title }}</h3>
+            {% set galleryid = title|replace(" ", "-")|lower %}
+        {% else %}
+            {% set galleryid = "gallery-" ~ counter %}
+        {% endif %}
+                <div class="gallery">
+                {% for name, photo, thumb, exif, caption in gallery %}
+                    <div class="gallery-card">
+                        <a href="{{ SITEURL }}/{{ photo }}"
+                            data-caption="{{ caption }}"
+                            title="{{ name }}"
+                            data-lightbox="{{ galleryid }}"
+                            target="_blank"
+                            ><img src="{{ SITEURL }}/{{ thumb }}"></a>
+                    </div>
+                {% endfor %}
+                </div>
+    {% endfor %}
+{% endif %}
